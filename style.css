@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #e6f2f2;
+    background-color: #e2e8f0;
     color: #333;
     min-height: 100vh;
     display: flex;
@@ -15,6 +15,11 @@ body {
     align-items: center;
     position: relative;
     overflow-x: hidden;
+}
+
+.vyta {
+    color: #c62828;
+    line-height: 0.5;
 }
 
 /* Formas de fundo inspiradas na imagem de referência */
@@ -60,47 +65,17 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 2px;
+    margin-bottom: 0.2px;
 }
 
-.logo-icon {
-    width: 26px;
-    height: 32px;
-    background-color: #00838f;
-    border-radius: 50% 50% 20% 20%;
-    position: relative;
-}
-.logo-icon::before {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: -7px;
-    width: 15px;
-    height: 18px;
-    background-color: #4dd0e1;
-    border-radius: 50%;
-    transform: rotate(-30deg);
-}
-.logo-icon::after {
-    content: '';
-    position: absolute;
-    top: -5px;
-    right: -7px;
-    width: 15px;
-    height: 18px;
-    background-color: #4dd0e1;
-    border-radius: 50%;
-    transform: rotate(30deg);
-}
-
-.logo-text {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #ff7043;
-    letter-spacing: 1px;
+.logo-original {
+    height: 75px; /* Ajuste a altura conforme desejar */
+    width: auto;
+    object-fit: contain;
 }
 
 .tagline {
+    line-height: 2.5;
     font-size: 0.85rem;
     color: #555;
 }
@@ -108,7 +83,7 @@ body {
 /* Estrutura de Grid para os dois cartões */
 .content-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 30px;
     margin-bottom: 25px;
 }
@@ -119,6 +94,9 @@ body {
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    max-width: 600px; /* Limita a largura para não ficar esticado */
+    width: 100%;
+    margin: 0 auto;
 }
 
 .card-section h2 {
@@ -160,7 +138,7 @@ body {
 /* Secção da Câmara */
 .camera-container {
     width: 100%;
-    height: 200px;
+    height: 300px;
     background-color: #1a1a1a;
     border-radius: 8px;
     overflow: hidden;

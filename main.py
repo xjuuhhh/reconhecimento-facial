@@ -2,7 +2,7 @@ from deepface import DeepFace
 from webcam import reconhecimento
 
 # Colocando as fotos em variáveis
-foto_cadastro = "img/img9.jpg"
+foto_cadastro = "img/img8.jpg"
 foto_validar = reconhecimento()
 
 if foto_validar is None:

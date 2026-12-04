@@ -15,43 +15,20 @@
         <!-- Cabeçalho / Logótipo -->
         <header class="header">
             <div class="logo-container">
-                <div class="logo-icon"></div>
-                <h1 class="logo-text">vyta</h1>
+                <img src="img/Vyta Logo (1).png" alt="Logo Vyta" class="logo-original">
             </div>
             <p class="tagline">saúde que te acompanha</p>
         </header>
 
-        <!-- Conteúdo Principal em Duas Colunas (Cartões) -->
-        <div class="content-grid">
-            
-            <!-- Bloco Esquerdo: Validação de Paciente -->
-            <section class="card-section">
-                <h2>Validação de Paciente</h2>
-                <form id="consulta-form">
-                    <div class="input-group">
-                        <label for="cod-medico">Código do Médico:</label>
-                        <input type="text" id="cod-medico" placeholder="Ex: MED123" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="cod-paciente">Código do Paciente:</label>
-                        <input type="text" id="cod-paciente" placeholder="Ex: PAC789" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="cpf-paciente">CPF do Paciente:</label>
-                        <input type="text" id="cpf-paciente" placeholder="000.000.000-00" maxlength="14" required>
-                    </div>
-                </form>
-            </section>
-
-            <!-- Bloco Direito: Câmara do Paciente -->
-            <section class="card-section">
+        <!-- Área Principal: Câmara (centro/esquerda) + Painel Lateral (aparece após reconhecer) -->
+        <div id="area-consulta" class="consulta-layout">
+            <!-- Câmara do Paciente -->
+            <section class="card-section camera-card">
                 <h2>Câmara do Paciente</h2>
                 <div class="camera-container">
                     <!-- Elemento de vídeo para a câmara real -->
                     <video id="video-feed" autoplay playsinline></video>
-                    
+
                     <!-- Aviso flutuante menor e sem fundo sólido -->
                     <div id="camera-placeholder" class="camera-placeholder-floating">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -64,11 +41,48 @@
                 <button type="button" id="btn-ativar-camera" class="btn-secundario">Ligar Câmara</button>
             </section>
 
+            <!-- Painel Lateral com os Dados da Demonstração (começa oculto) -->
+            <aside id="painel-lateral" class="card-section painel-lateral painel-oculto">
+                <div class="painel-topo">
+                    <h2>Dados do Paciente</h2>
+                    <span id="badge-status" class="badge-status">LIBERADO</span>
+                </div>
+
+                <div class="info-lista">
+                    <div class="info-item">
+                        <span class="info-label">Nome</span>
+                        <span id="dado-nome" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">CPF</span>
+                        <span id="dado-cpf" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">ID do Paciente</span>
+                        <span id="dado-id" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Médico</span>
+                        <span id="dado-medico" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Convênio</span>
+                        <span id="dado-convenio" class="info-valor">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Data e Horário</span>
+                        <span id="dado-datahora" class="info-valor">-</span>
+                    </div>
+                </div>
+            </aside>
         </div>
+
+        <!-- Canvas oculto para capturar o quadro da câmara -->
+        <canvas id="canvas-captura" style="display: none;"></canvas>
 
         <!-- Botão Principal Centralizado em baixo -->
         <div class="btn-center-container">
-            <button type="submit" form="consulta-form" class="btn-consultar">Consultar Paciente</button>
+            <button type="button" id="btn-consultar" class="btn-consultar">Consultar Paciente</button>
         </div>
 
         <div id="resultado-validacao" class="mensagem-oculta"></div>
