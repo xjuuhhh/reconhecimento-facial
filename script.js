@@ -1,75 +1,79 @@
-// Simulação de Base de Dados local para validação
-const bancoDeDadosMock = [
-    { codPaciente: "PAC101", cpf: "111.111.111-11", nome: "Ana Silva" },
-    { codPaciente: "PAC202", cpf: "222.222.222-22", nome: "Carlos Souza" },
-    { codPaciente: "PAC303", cpf: "333.333.333-33", nome: "Mariana Costa" }
+// Dados simulados para demonstração
+const pacientesDemo = [
+    {
+        nome: "Ana Silva",
+        cpf: "111.111.111-11",
+        id: "PAC-101",
+        medico: "Dr. Roberto Almeida (CRM 45892)",
+        convenio: "Unimed Nacional",
+    },
+    {
+        nome: "Carlos Eduardo Souza",
+        cpf: "222.222.222-22",
+        id: "PAC-202",
+        medico: "Dra. Juliana Mendes (CRM 78410)",
+        convenio: "Bradesco Saúde",
+    }
 ];
 
-const medicosAutorizados = ["MED123", "MED456", "MED789"];
-
-// Lógica para ligar a webcam do computador
 const btnAtivarCamera = document.getElementById('btn-ativar-camera');
 const videoFeed = document.getElementById('video-feed');
 const cameraPlaceholder = document.getElementById('camera-placeholder');
+const btnConsultar = document.getElementById('btn-consultar');
+const painelLateral = document.getElementById('painel-lateral');
+const divResultado = document.getElementById('resultado-validacao');
+const canvasCaptura = document.getElementById('canvas-captura');
 
+let cameraAtiva = false;
+
+// 1. Ligar a webcam
 btnAtivarCamera.addEventListener('click', async () => {
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: true });
         videoFeed.srcObject = stream;
         videoFeed.style.display = 'block';
-        cameraPlaceholder.style.display = 'none'; // Esconde o aviso ao ligar
+        cameraPlaceholder.style.display = 'none';
         btnAtivarCamera.textContent = 'Câmara Ativa';
         btnAtivarCamera.disabled = true;
         btnAtivarCamera.style.backgroundColor = '#4caf50';
+        cameraAtiva = true;
     } catch (error) {
-        alert('Não foi possível aceder à câmara. Verifique as permissões do browser.');
+        mostrarMensagem('Não foi possível aceder à câmara. Verifique as permissões do navegador.', 'erro');
         console.error(error);
     }
 });
 
-// Formatação automática do CPF
-const inputCpf = document.getElementById('cpf-paciente');
-inputCpf.addEventListener('input', (e) => {
-    let valor = e.target.value.replace(/\D/g, "");
-    if (valor.length > 11) valor = valor.slice(0, 11);
-    
-    if (valor.length > 9) {
-        valor = valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2}).*/, "$1.$2.$3-$4");
-    } else if (valor.length > 6) {
-        valor = valor.replace(/^(\d{3})(\d{3})(\d{3}).*/, "$1.$2.$3");
-    } else if (valor.length > 3) {
-        valor = valor.replace(/^(\d{3})(\d{3}).*/, "$1.$2");
-    }
-    e.target.value = valor;
-});
-
-// Lógica de submissão e Validação
-const form = document.getElementById('consulta-form');
-const divResultado = document.getElementById('resultado-validacao');
-
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const codMedico = document.getElementById('cod-medico').value.trim();
-    const codPaciente = document.getElementById('cod-paciente').value.trim();
-    const cpfPaciente = inputCpf.value.trim();
-
-    // 1. Validar se o médico existe
-    if (!medicosAutorizados.includes(codMedico)) {
-        mostrarMensagem('Erro: Código de médico não encontrado ou não autorizado.', 'erro');
+// 2. Consultar paciente ao clicar no botão
+btnConsultar.addEventListener('click', () => {
+    if (!cameraAtiva) {
+        mostrarMensagem('Por favor, ligue a câmara antes de consultar o paciente.', 'erro');
         return;
     }
 
-    // 2. Validar se o paciente existe na base de dados (código e CPF)
-    const pacienteEncontrado = bancoDeDadosMock.find(
-        p => p.codPaciente === codPaciente && p.cpf === cpfPaciente
-    );
+    // Captura um quadro no canvas oculto (simulação do reconhecimento)
+    const ctx = canvasCaptura.getContext('2d');
+    canvasCaptura.width = videoFeed.videoWidth || 640;
+    canvasCaptura.height = videoFeed.videoHeight || 480;
+    ctx.drawImage(videoFeed, 0, 0, canvasCaptura.width, canvasCaptura.height);
 
-    if (pacienteEncontrado) {
-        mostrarMensagem(`Sucesso! Paciente <strong>${pacienteEncontrado.nome}</strong> validado. Informações liberadas para o médico ${codMedico}.`, 'sucesso');
-    } else {
-        mostrarMensagem('Erro: Paciente não encontrado com o código e CPF informados.', 'erro');
-    }
+    // Seleciona um paciente de demonstração
+    const paciente = pacientesDemo[0];
+    const agora = new Date().toLocaleString('pt-BR', {
+        dateStyle: 'short',
+        timeStyle: 'short'
+    });
+
+    // Preenche o painel lateral
+    document.getElementById('dado-nome').textContent = paciente.nome;
+    document.getElementById('dado-cpf').textContent = paciente.cpf;
+    document.getElementById('dado-id').textContent = paciente.id;
+    document.getElementById('dado-medico').textContent = paciente.medico;
+    document.getElementById('dado-convenio').textContent = paciente.convenio;
+    document.getElementById('dado-datahora').textContent = agora;
+
+    // Exibe o painel lateral e a mensagem de sucesso
+    painelLateral.classList.remove('painel-oculto');
+    mostrarMensagem(`Paciente <strong>${paciente.nome}</strong> identificado com sucesso!`, 'sucesso');
 });
 
 function mostrarMensagem(texto, tipo) {

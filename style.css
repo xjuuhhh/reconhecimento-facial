@@ -22,7 +22,7 @@ body {
     line-height: 0.5;
 }
 
-/* Formas de fundo inspiradas na imagem de referência */
+/* Formas de fundo */
 .bg-shape-top {
     position: absolute;
     top: 0;
@@ -65,11 +65,10 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 0.2px;
 }
 
 .logo-original {
-    height: 75px; /* Ajuste a altura conforme desejar */
+    height: 75px;
     width: auto;
     object-fit: contain;
 }
@@ -80,23 +79,24 @@ body {
     color: #555;
 }
 
-/* Estrutura de Grid para os dois cartões */
-.content-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 30px;
+/* Layout da Consulta (Câmara centralizada -> divide tela ao reconhecer) */
+.consulta-layout {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
     margin-bottom: 25px;
+    transition: all 0.3s ease;
 }
 
-/* Estilo dos Cartões Individuais (Brancos com sombra suave) */
+/* Cartões Individuais */
 .card-section {
     background: #ffffff;
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    max-width: 600px; /* Limita a largura para não ficar esticado */
     width: 100%;
-    margin: 0 auto;
+    max-width: 500px;
 }
 
 .card-section h2 {
@@ -105,34 +105,6 @@ body {
     margin-bottom: 15px;
     border-bottom: 2px solid #e0f2f1;
     padding-bottom: 6px;
-}
-
-/* Campos do Formulário */
-.input-group {
-    margin-bottom: 14px;
-}
-
-.input-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #444;
-    margin-bottom: 4px;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 0.95srem;
-    transition: border-color 0.3s;
-}
-
-.input-group input:focus {
-    outline: none;
-    border-color: #00838f;
-    box-shadow: 0 0 0 3px rgba(0, 131, 143, 0.15);
 }
 
 /* Secção da Câmara */
@@ -155,7 +127,6 @@ body {
     display: none;
 }
 
-/* Aviso flutuante no centro superior da câmara (pequeno e sem fundo sólido pesado) */
 .camera-placeholder-floating {
     position: absolute;
     top: 10px;
@@ -167,18 +138,73 @@ body {
     color: #e0f2f1;
     font-size: 0.75rem;
     font-weight: 500;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 15px;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(4px);
     pointer-events: none;
     z-index: 2;
 }
 
-/* Botão Secundário (Ligar Câmara) */
+/* Painel Lateral */
+.painel-oculto {
+    display: none !important;
+}
+
+.painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e0f2f1;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+}
+
+.painel-topo h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.badge-status {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.info-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.info-label {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.info-valor {
+    color: #1e293b;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Botões */
 .btn-secundario {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
     background-color: #00838f;
     color: white;
     border: none;
@@ -186,7 +212,7 @@ body {
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 10px;
+    margin-top: 12px;
     transition: background-color 0.3s;
 }
 
@@ -194,13 +220,11 @@ body {
     background-color: #006064;
 }
 
-/* Contentor do Botão Principal Centralizado */
 .btn-center-container {
     display: flex;
     justify-content: center;
 }
 
-/* Botão Principal "Consultar Paciente" */
 .btn-consultar {
     padding: 12px 40px;
     background-color: #ff7043;
@@ -220,7 +244,9 @@ body {
 
 /* Mensagens de feedback */
 .mensagem-oculta {
-    margin-top: 15px;
+    display: none;
+    margin: 15px auto 0;
+    max-width: 600px;
     padding: 10px;
     border-radius: 6px;
     font-size: 0.85rem;
@@ -228,13 +254,23 @@ body {
 }
 
 .sucesso {
+    display: block;
     background-color: #e8f5e9;
     color: #2e7d32;
     border: 1px solid #c8e6c9;
 }
 
 .erro {
+    display: block;
     background-color: #ffebee;
     color: #c62828;
     border: 1px solid #ffcdd2;
+}
+
+/* Responsivo para telas pequenas */
+@media (max-width: 768px) {
+    .consulta-layout {
+        flex-direction: column;
+        align-items: center;
+    }
 }
